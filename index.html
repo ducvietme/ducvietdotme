@@ -141,14 +141,15 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--accent);padding:8px 12px;z-index:10}
 .skip:focus{left:8px}
-.wrap{max-width:920px;margin:0 auto;padding:32px 24px 72px}
+.wrap{max-width:920px;margin:0 auto;padding:32px 24px 28px;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1}
 .px{font-family:var(--pixel);font-weight:400;letter-spacing:1px;text-transform:uppercase}
 
 /* ===== Thanh trên cùng ===== */
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   background:var(--ink);color:var(--bg);border:var(--border);
-  padding:18px 26px;box-shadow:6px 6px 0 var(--red);margin-bottom:80px;
+  padding:18px 26px;box-shadow:6px 6px 0 var(--red);margin-bottom:48px;
 }
 .brand{display:inline-flex;align-items:center;gap:12px;font-size:40px;line-height:1;text-decoration:none;transition:color .15s}
 .brand:hover{color:var(--accent)}
@@ -157,10 +158,6 @@ a{color:inherit}
 .tag{font-size:22px;color:var(--bg);opacity:.85;white-space:nowrap}
 .tag::before{content:"▸ ";color:var(--accent)}
 
-/* ===== Phần mở đầu ===== */
-.hero h1{font-size:clamp(52px,10vw,104px);line-height:.92;margin:0 0 28px}
-.hero h1 span{color:var(--red)}
-.hero-sub{font-size:clamp(18px,2.4vw,23px);font-weight:500;color:var(--ink-soft);max-width:36ch;margin:0}
 
 /* ===== Vạch răng cưa ngăn cách ===== */
 .dither{height:14px;margin:64px 0;
@@ -170,7 +167,7 @@ a{color:inherit}
 /* ===== Nhãn mục ===== */
 .label{font-size:34px;color:var(--red);margin:0 0 8px;line-height:1}
 .label::before{content:"▸ ";color:var(--ink)}
-.section-title{font-size:clamp(40px,6vw,60px);line-height:1;margin:0 0 36px}
+.section-title{font-size:clamp(36px,6vw,60px);line-height:1;margin:0 0 32px;font-weight:400}
 
 /* ===== Thẻ liên kết báo cáo ===== */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;list-style:none;margin:0;padding:0}
@@ -202,18 +199,25 @@ a{color:inherit}
 .card.alt:hover .card-go{background:var(--red);color:#fff}
 
 /* ===== Chân trang ===== */
-footer{border-top:var(--border);margin-top:88px;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}
+footer{border-top:var(--border);margin-top:48px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}
 footer .px{font-size:30px}
 footer p{margin:0;color:var(--ink-muted);font-size:15px}
 
 @media (max-width:720px){
-  .wrap{padding:20px 16px 56px}
-  .topbar{padding:14px 16px;margin-bottom:52px;box-shadow:4px 4px 0 var(--red)}
+  .wrap{padding:16px 16px 20px}
+  .topbar{padding:12px 16px;margin-bottom:28px;box-shadow:4px 4px 0 var(--red)}
   .brand{font-size:30px;gap:9px}
   .brand-dot{width:12px;height:12px;box-shadow:3px 0 0 var(--red),0 3px 0 var(--red),3px 3px 0 var(--bg)}
   .tag{font-size:18px}
   .dither{margin:48px 0}
-  .cards{gap:28px}
+  .cards{gap:22px}
+  .card{padding:18px 18px 16px;gap:10px}
+  .card-desc{font-size:15px;line-height:1.5}
+  .card-go{font-size:22px;padding:10px 14px}
+  .label{font-size:26px}
+  .section-title{margin-bottom:22px}
+  footer{margin-top:32px}
+  footer .px{font-size:24px}
   .card{box-shadow:6px 6px 0 var(--ink)}
   .card.alt{box-shadow:6px 6px 0 var(--red)}
 }
@@ -230,21 +234,15 @@ footer p{margin:0;color:var(--ink-muted);font-size:15px}
   </header>
 
   <main id="noi-dung">
-    <section class="hero">
-      <h1 class="px">Xin chào,<br>tôi là <span>ducviet.me</span></h1>
-      <p class="hero-sub">Tôi thiết kế website và làm SEO, GEO. Đây là nơi tổng hợp báo cáo công việc của tôi.</p>
-    </section>
-
-    <div class="dither" aria-hidden="true"></div>
 
     <section aria-labelledby="bao-cao">
       <p class="label px">Báo cáo</p>
-      <h2 class="section-title px" id="bao-cao">Chọn báo cáo cần xem</h2>
+      <h1 class="section-title px" id="bao-cao">Chọn báo cáo cần xem</h1>
       <ul class="cards">
         <li>
           <a class="card" href="https://baocao.ducviet.me/">
             <span class="card-no px">01 / Công việc</span>
-            <h3 class="card-title px">Báo cáo công việc</h3>
+            <h2 class="card-title px">Báo cáo công việc</h2>
             <p class="card-desc">Dự án website, thứ hạng từ khóa, lượt click và nhật ký công việc theo tháng.</p>
             <span class="card-go px">baocao.ducviet.me <span class="arrow" aria-hidden="true">▶</span></span>
           </a>
@@ -252,7 +250,7 @@ footer p{margin:0;color:var(--ink-muted);font-size:15px}
         <li>
           <a class="card alt" href="https://mkt.ducviet.me/">
             <span class="card-no px">02 / Marketing</span>
-            <h3 class="card-title px">Báo cáo marketing</h3>
+            <h2 class="card-title px">Báo cáo marketing</h2>
             <p class="card-desc">Số lượt bấm gọi Hotline và nhắn Zalo trên các website, cập nhật tự động.</p>
             <span class="card-go px">mkt.ducviet.me <span class="arrow" aria-hidden="true">▶</span></span>
           </a>
